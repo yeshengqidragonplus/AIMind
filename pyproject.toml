@@ -1,0 +1,22 @@
+[project]
+name = "aimind"
+version = "0.1.0"
+description = "A library card catalog for LLMs: tag resources, file cards, find by collection + keyword"
+requires-python = ">=3.10"
+dependencies = ["typer>=0.12"]
+
+[project.scripts]
+aimind = "aimind.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
