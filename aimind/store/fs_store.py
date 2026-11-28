@@ -84,7 +84,9 @@ class FsStore(ResourceStore):
         path = self.root / relpath
         if not path.is_file():
             return default
-        return json.loads(path.read_text(encoding="utf-8"))
+        # utf-8-sig tolerates a BOM (e.g. catalog files rewritten by PowerShell)
+        # and behaves exactly like utf-8 when no BOM is present.
+        return json.loads(path.read_text(encoding="utf-8-sig"))
 
     def write_json(self, relpath: str, data) -> None:
         path = self.root / relpath
